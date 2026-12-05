@@ -16,7 +16,7 @@ run-name: publicar ${{ inputs.version || github.ref_name }}
 
 on:
   push:
-    tags: ["v1.0.0"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
+    tags: ["v*"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
   workflow_dispatch:
     inputs:
       version:
@@ -62,7 +62,7 @@ jobs:
           API_URL: ${{ vars.API_URL }}          # 3. ¿Qué variable del repositorio trae la dirección del backend?
           EQUIPO: ${{ vars.EQUIPO }}
         run: |
-          mkdir`
+          mkdir -p _sitio
           cp *.html *.js *.css _sitio/
           cat > _sitio/config.js <<FIN
           window.PULSO_CONFIG = { apiUrl: "$API_URL", equipo: "$EQUIPO", version: "$VERSION" };
